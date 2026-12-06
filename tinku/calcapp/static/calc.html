@@ -1,0 +1,148 @@
+
+
+<html>
+<head>
+    <title>TR CALCULATORS</title>
+
+    <style>
+        body {
+            background-color: #dce6f1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            font-family: Arial;
+        }
+
+        .calculator {
+            width: 320px;
+            padding: 20px;
+            background-color: #222;
+            border-radius: 15px;
+        }
+
+        h2 {
+            color: white;
+            text-align: center;
+        }
+
+        #display {
+            width: 95%;
+            height: 60px;
+            font-size: 28px;
+            text-align: right;
+            margin-bottom: 15px;
+            border: none;
+            border-radius: 8px;
+            padding-right: 10px;
+        }
+
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+        }
+
+        button {
+            height: 60px;
+            font-size: 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            background-color: #eee;
+        }
+
+        button:hover {
+            background-color: #bbb;
+        }
+
+        .operator {
+            background-color: orange;
+        }
+
+        .clear {
+            background-color: red;
+            color: white;
+        }
+
+        .equal {
+            background-color: green;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="calculator">
+
+    <h2>TR CALCULATOR</h2>
+
+    <input type="text" id="display" readonly>
+
+    <div class="buttons">
+
+        <button class="clear" onclick="clearDisplay()">AC</button>
+        <button onclick="deleteLast()">DEL</button>
+        <button class="operator" onclick="addValue('%')">%</button>
+        <button class="operator" onclick="addValue('/')">/</button>
+
+        <button onclick="addValue('7')">7</button>
+        <button onclick="addValue('8')">8</button>
+        <button onclick="addValue('9')">9</button>
+        <button class="operator" onclick="addValue('*')">*</button>
+
+        <button onclick="addValue('4')">4</button>
+        <button onclick="addValue('5')">5</button>
+        <button onclick="addValue('6')">6</button>
+        <button class="operator" onclick="addValue('-')">-</button>
+
+        <button onclick="addValue('1')">1</button>
+        <button onclick="addValue('2')">2</button>
+        <button onclick="addValue('3')">3</button>
+        <button class="operator" onclick="addValue('+')">+</button>
+
+        <button onclick="addValue('0')">0</button>
+        <button onclick="addValue('.')">.</button>
+        <button class="equal" onclick="calculate()">=</button>
+        <button onclick="clearDisplay()">C</button>
+
+    </div>
+</div>
+
+<script>
+
+    let display = document.getElementById("display");
+
+    function addValue(value) {
+        display.value += value;
+    }
+
+    function clearDisplay() {
+        display.value = "";
+    }
+
+    function deleteLast() {
+        display.value = display.value.slice(0, -1);
+    }
+
+    function calculate() {
+        try {
+            let result = Function('"use strict"; return (' + display.value + ')')();
+
+            if (!Number.isFinite(result)) {
+                throw new Error("Invalid calculation");
+            }
+
+            display.value = result;
+        }
+        catch {
+            display.value = "Error";
+        }
+    }
+
+</script>
+
+</body>
+</html>
+
